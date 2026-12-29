@@ -1,0 +1,30 @@
+name: Copy to codexa-ltd
+
+# Every push to main here is copied to codexa-ltd/codexa-web, which Cloudflare deploys.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: copy-to-codexa-ltd
+
+jobs:
+  copy:
+    # This file is copied too, so make sure it only runs in the original repo.
+    if: github.repository == 'guyfpowell/codexa-web'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Push to codexa-ltd
+        env:
+          DEPLOY_KEY: ${{ secrets.CODEXA_LTD_DEPLOY_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077 && printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/codexa-ltd)
+          export GIT_SSH_COMMAND='ssh -i ~/.ssh/codexa-ltd -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new'
+          git push git@github.com:codexa-ltd/codexa-web.git HEAD:main
