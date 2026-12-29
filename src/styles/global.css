@@ -1,0 +1,47 @@
+:root {
+  --ink: #14171c;
+  --display: 'Besley Variable', Georgia, serif;
+  --text: 'Instrument Sans Variable', Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--text);
+  color: var(--ink);
+}
+
+/* Sizes throughout are in cqw, measured against this. */
+.page {
+  container-type: inline-size;
+}
+
+.wrap {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4.4cqw, 64px);
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 560;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}

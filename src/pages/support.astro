@@ -1,0 +1,27 @@
+---
+import LegalPage from '../layouts/LegalPage.astro';
+import LegalSection from '../components/LegalSection.astro';
+---
+
+<LegalPage
+  title="Support"
+  description="Help with Codexa apps: restoring a purchase, refunds, deleting your data and how to get in touch."
+  lead={`Something not working? Email <a href="mailto:support@codexaltd.co.uk">support@codexaltd.co.uk</a> and we’ll sort it out.`}
+>
+  <LegalSection title="What to tell us">
+    <p>Which app, which phone or tablet, and what happened. A screenshot helps.</p>
+  </LegalSection>
+  <LegalSection title="Ascent and Pocket Change">
+    <p>These have their own support. For Ascent, email <a href="mailto:hello@ascentlearning.app">hello@ascentlearning.app</a>. For Pocket Change, use the <a href="https://pocketchange.org.uk/contact">contact page</a>.</p>
+  </LegalSection>
+  <LegalSection title="Restore a purchase">
+    <p>Changed phone, or reinstalled the app? Choose Restore Purchases in the app, signed in with the same Apple or Google account you bought it with.</p>
+  </LegalSection>
+  <LegalSection title="Refunds">
+    <p>Apple and Google take the payments, so they handle refunds. Ask <a href="https://reportaproblem.apple.com">Apple</a> or <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a>. If you get stuck, email us.</p>
+  </LegalSection>
+  <LegalSection title="Delete your data" id="delete">
+    <p>MahjTally, Six Plus One and BikeGear Lab have no accounts. Delete the app and its data goes from your device. If you used iCloud sync, delete the app’s data in your iCloud settings too.</p>
+    <p>To delete an Ascent or Pocket Change account, use the app or the contacts above. To delete emails you’ve sent us, email <a href="mailto:support@codexaltd.co.uk">support@codexaltd.co.uk</a>.</p>
+  </LegalSection>
+</LegalPage>

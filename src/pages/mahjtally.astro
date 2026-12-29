@@ -1,0 +1,68 @@
+---
+import AppPage from '../layouts/AppPage.astro';
+import AppOffer from '../components/AppOffer.astro';
+import AppSection from '../components/AppSection.astro';
+import PhoneScreen from '../components/PhoneScreen.astro';
+import { apps } from '../data/apps';
+import owed from '../assets/screens/mahjtally-owed.webp';
+import settle from '../assets/screens/mahjtally-settle.webp';
+import standings from '../assets/screens/mahjtally-standings.webp';
+import table from '../assets/screens/mahjtally-table.webp';
+
+const app = apps.mahjTally;
+---
+
+<AppPage app={app}>
+  <PhoneScreen slot="phone" src={table} alt="A game in progress in MahjTally" first />
+
+  <AppSection title="Tap who won. It does the sums." pictureFirst>
+    <p>
+      Add how they won and the value from the card. MahjTally works out who pays what, and keeps a running total for
+      everyone.
+    </p>
+    <p>At the end of the night it tells you who pays whom. Anyone who hasn’t paid stays on the list until they do.</p>
+    <div class="two" slot="picture">
+      <PhoneScreen src={settle} alt="Who pays whom at the end of a session" sizes="(max-width: 640px) 45vw, 290px" />
+      <PhoneScreen src={owed} alt="Payments still owed" sizes="(max-width: 640px) 45vw, 290px" />
+    </div>
+  </AppSection>
+
+  <AppSection title="It knows the awkward bits." ground="#0E6B50" ink="#fff">
+    <p>
+      Jokerless, self-picked and hot wall. Wall games, mistakes and dead hands. Five players, with one sitting out. A
+      pie, so nobody loses more than you’ve agreed.
+    </p>
+    <p>And if you tap the wrong thing, undo it.</p>
+    <div class="one" slot="picture"><PhoneScreen src={standings} alt="The year’s standings" /></div>
+  </AppSection>
+
+  <AppOffer
+    app={app}
+    title="Your first two game nights are free."
+    points={[
+      'Everything included from the start',
+      'Pay once for unlimited nights',
+      'No subscription',
+      'Share it with your family',
+      'No money changes hands in the app',
+    ]}
+  />
+</AppPage>
+
+<style>
+  .two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3cqw;
+  }
+  .one {
+    width: min(78%, 18em);
+    margin: 0 auto;
+  }
+  @container (max-width: 640px) {
+    .two {
+      gap: 4cqw;
+      --phone-edge: 1.1cqw;
+    }
+  }
+</style>

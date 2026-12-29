@@ -1,0 +1,8 @@
+---
+// All twelve objects are in the page and CSS shows the one picked for this load,
+// so the right one is there from the first paint.
+import RoundObject from './RoundObject.astro';
+import { looks } from '../data/looks';
+---
+
+{looks.map(({ object }, i) => <RoundObject name={object} class={`look look-${i}`} />)}

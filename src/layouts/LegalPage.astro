@@ -1,0 +1,101 @@
+---
+import Base from './Base.astro';
+import Footer from '../components/Footer.astro';
+import Logo from '../components/Logo.astro';
+import LookObject from '../components/LookObject.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Opening line. May contain links. */
+  lead: string;
+  noindex?: boolean;
+}
+
+const { title, description, lead, noindex } = Astro.props;
+---
+
+<Base title={`${title} | Codexa`} description={description} noindex={noindex}>
+  <div class="page legal">
+    <header>
+      <div class="wrap">
+        <div class="big"><LookObject /></div>
+        <Logo />
+        <h1>{title}</h1>
+      </div>
+    </header>
+    <main class="wrap">
+      <p class="lead" set:html={lead} />
+      <slot />
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  .legal {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    font-size: clamp(18px, 1.4cqw, 20px);
+    line-height: 1.55;
+  }
+  .legal :global(main a) {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
+  }
+  .legal :global(main a:hover) {
+    text-decoration-thickness: 3px;
+  }
+  header {
+    position: relative;
+    overflow: hidden;
+    background: var(--ground);
+  }
+  header .wrap {
+    padding-top: clamp(20px, 2.8cqw, 40px);
+    padding-bottom: clamp(26px, 3.4cqw, 48px);
+  }
+  .big {
+    position: absolute;
+    right: clamp(-60px, -3cqw, -34px);
+    bottom: clamp(-120px, -8cqw, -52px);
+    width: clamp(180px, 30cqw, 430px);
+    aspect-ratio: 1;
+    color: var(--ground);
+  }
+  h1 {
+    position: relative;
+    margin-top: clamp(64px, 9cqw, 132px);
+    font-size: clamp(50px, 8.4cqw, 122px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .lead {
+    max-width: 24em;
+    padding: clamp(36px, 5cqw, 72px) 0 clamp(28px, 4cqw, 56px);
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(26px, 3cqw, 43px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    padding-bottom: clamp(28px, 4cqw, 56px);
+  }
+  @container (max-width: 640px) {
+    .big {
+      top: -34px;
+      right: -30px;
+      bottom: auto;
+      width: 148px;
+    }
+    h1 {
+      margin-top: 74px;
+    }
+  }
+</style>

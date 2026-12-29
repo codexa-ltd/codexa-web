@@ -1,0 +1,22 @@
+---
+import { objectMarkup, type ObjectName } from '../data/objects';
+
+interface Props {
+  name: ObjectName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const uid = crypto.randomUUID().slice(0, 8);
+---
+
+<svg class:list={['round', className]} aria-hidden="true" viewBox="0 0 100 100" set:html={objectMarkup(name, uid)} />
+
+<style>
+  .round {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+</style>

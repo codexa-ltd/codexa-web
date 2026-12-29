@@ -1,0 +1,56 @@
+---
+// A full-width band on an app's page. Give it a "picture" slot to set words and picture side by side.
+interface Props {
+  title: string;
+  ground?: string;
+  ink?: string;
+  /** Put the picture before the words on wide screens. */
+  pictureFirst?: boolean;
+}
+
+const { title, ground, ink, pictureFirst = false } = Astro.props;
+const split = Astro.slots.has('picture');
+---
+
+<section style={{ background: ground, color: ink }}>
+  <div class:list={['wrap', { split, pictureFirst }]}>
+    <div class="words">
+      <h2>{title}</h2>
+      <slot />
+    </div>
+    {split && <div class="picture"><slot name="picture" /></div>}
+  </div>
+</section>
+
+<style>
+  .wrap {
+    padding-block: clamp(56px, 7.6cqw, 110px);
+  }
+  h2 {
+    font-size: clamp(38px, 5.4cqw, 78px);
+    line-height: 1.03;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(36px, 6cqw, 88px);
+    align-items: center;
+  }
+  .split .words > :global(p) {
+    max-width: 27em;
+    padding-top: 1.1em;
+  }
+  .pictureFirst .picture {
+    order: -1;
+  }
+  @container (max-width: 640px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pictureFirst .picture {
+      order: 0;
+    }
+  }
+</style>

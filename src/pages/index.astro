@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Pile from '../components/Pile.tsx';
+import { appList } from '../data/apps';
+
+const line = 'A small company that works out what people need, then designs and builds it.';
+const legal = ['About', 'Support', 'Terms', 'Privacy'];
+---
+
+<Base title="Codexa | All sorts, done properly" description={line}>
+  {/* The old one-page site used /#privacy, /#support and /#terms. The App Store still links to them. */}
+  <script is:inline slot="head">
+    if (['#privacy', '#support', '#terms'].includes(location.hash)) location.replace('/' + location.hash.slice(1));
+  </script>
+
+  <div class="page home" data-pile-root>
+    <div class="top">
+      <header>
+        <Logo />
+        <nav aria-label="Apps">
+          <ul>
+            {appList.map(({ name, path }) => <li><a href={path} data-pile-hop={path}>{name}</a></li>)}
+          </ul>
+        </nav>
+      </header>
+      <main>
+        <h1>All sorts,<br />done properly.</h1>
+        <p class="say" data-pile-clear>{line}</p>
+      </main>
+    </div>
+    <Pile client:load />
+    <footer data-pile-floor>
+      {legal.map((label) => <a href={`/${label.toLowerCase()}`}>{label}</a>)}
+      <a class="email" href="mailto:hello@codexaltd.co.uk"><span>hello@codexaltd.co.uk</span></a>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .home {
+    position: relative;
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100svh;
+    min-height: 680px;
+    overflow: hidden;
+    background: var(--ground);
+    --roll-delay: 0.8s;
+  }
+  /* the text sits over the pile but lets presses through to it */
+  .top {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    padding: clamp(20px, 2.8cqw, 40px) clamp(20px, 4.4cqw, 64px) 0;
+    pointer-events: none;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px 40px;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(16px, 2.2cqw, 32px);
+    list-style: none;
+    font-size: clamp(17px, 1.35cqw, 19px);
+    font-weight: 600;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  li a {
+    display: block;
+    padding: 10px 0;
+    pointer-events: auto;
+  }
+  h1 {
+    margin-top: clamp(24px, 3.6cqw, 52px);
+    font-size: clamp(50px, 9.1cqw, 140px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .say {
+    max-width: 25em;
+    margin-top: clamp(16px, 2cqw, 28px);
+    font-size: clamp(18px, 1.55cqw, 22px);
+    line-height: 1.4;
+  }
+  footer {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0 22px;
+    height: 52px;
+    padding: 0 clamp(20px, 4.4cqw, 64px);
+    background: var(--ink);
+    color: #fff;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  footer a {
+    padding: 14px 0;
+  }
+  .email {
+    margin-left: auto;
+  }
+  @container (max-width: 640px) {
+    footer {
+      gap: 0 16px;
+      font-size: 14px;
+    }
+    .email span {
+      display: none;
+    }
+    .email::after {
+      content: 'Say hello';
+    }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import AppPage from '../layouts/AppPage.astro';
+import AppOffer from '../components/AppOffer.astro';
+import AppSection from '../components/AppSection.astro';
+import PhoneScreen from '../components/PhoneScreen.astro';
+import { apps } from '../data/apps';
+import dotsAndBoxes from '../assets/boards/dots-and-boxes.webp';
+import draughts from '../assets/boards/draughts.webp';
+import fourInARow from '../assets/boards/four-in-a-row.webp';
+import hex from '../assets/boards/hex.webp';
+import mancala from '../assets/boards/mancala.webp';
+import nineMensMorris from '../assets/boards/nine-mens-morris.webp';
+import reversi from '../assets/boards/reversi.webp';
+import draughtsScreen from '../assets/screens/six-plus-one-draughts.webp';
+import home from '../assets/screens/six-plus-one-home.webp';
+
+const app = apps.sixPlusOne;
+const boards = [
+  { name: 'Four in a Row', src: fourInARow },
+  { name: 'Draughts', src: draughts },
+  { name: 'Reversi', src: reversi },
+  { name: 'Dots and Boxes', src: dotsAndBoxes },
+  { name: 'Nine Men’s Morris', src: nineMensMorris },
+  { name: 'Mancala', src: mancala },
+];
+---
+
+<AppPage app={app}>
+  <PhoneScreen slot="phone" src={home} alt="The Six Plus One home screen" framed first />
+
+  <AppSection title="Six you know." ground="#EFEBE2">
+    <ul class="boards">
+      {
+        boards.map(({ name, src }) => (
+          <li>
+            <Image class="board" src={src} alt="" widths={[360, src.width]} sizes="(max-width: 640px) 45vw, 400px" />
+            <span>{name}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="hex">
+      <Image class="board" src={hex} alt="A game of Hex" widths={[360, hex.width]} sizes="(max-width: 640px) 70vw, 480px" />
+      <div>
+        <h2>One you might not.</h2>
+        <p>
+          Hex. Join your two sides before they join theirs. It takes a minute to learn and there’s never a draw.
+        </p>
+      </div>
+    </div>
+  </AppSection>
+
+  <AppSection title="Put the phone down.">
+    <p>
+      Lay it on the table and each side of the screen faces its player. Or pass it back and forth on the sofa.
+    </p>
+    <p>Nobody around? Play the computer. It comes in Easy, Medium and Hard.</p>
+    <div class="one" slot="picture">
+      <PhoneScreen src={draughtsScreen} alt="Draughts, with each player’s name facing them" framed />
+    </div>
+  </AppSection>
+
+  <AppOffer
+    app={app}
+    title="Keep one free. Forever."
+    points={[
+      'Try every game once for free',
+      'Pick your favourite and keep it',
+      'Add the other six for £2.99, once',
+      'No ads, no accounts, no Wi-Fi needed',
+    ]}
+  />
+</AppPage>
+
+<style>
+  .boards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(30px, 4cqw, 58px) clamp(20px, 4cqw, 58px);
+    padding-top: clamp(36px, 4.6cqw, 66px);
+    list-style: none;
+  }
+  /* soften the edges, so each board's shadow fades into the page */
+  .board {
+    display: block;
+    height: auto;
+    mask-image:
+      linear-gradient(90deg, transparent, #000 2.5% 97.5%, transparent),
+      linear-gradient(transparent, #000 2.5% 97.5%, transparent);
+    mask-composite: intersect;
+  }
+  .boards .board {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  .boards span {
+    display: block;
+    padding-top: 12px;
+    font-family: var(--display);
+    font-weight: 560;
+    font-size: clamp(18px, 1.9cqw, 27px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .hex {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 6cqw, 88px);
+    align-items: center;
+    padding-top: clamp(44px, 6cqw, 88px);
+  }
+  .hex .board {
+    width: 78%;
+    margin: 0 auto;
+  }
+  .hex h2 {
+    font-size: clamp(38px, 5.4cqw, 78px);
+    line-height: 1.03;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+  .hex p {
+    max-width: 26em;
+    padding-top: 1.1em;
+  }
+  .one {
+    width: min(78%, 18em);
+    margin: 0 auto;
+  }
+  @container (max-width: 640px) {
+    .boards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hex {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

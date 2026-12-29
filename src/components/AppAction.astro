@@ -1,0 +1,40 @@
+---
+import type { App } from '../data/apps';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+---
+
+{app.link && <a class="button" href={app.link.href}>{app.link.label}</a>}
+{app.note && <p class="note">{app.note}</p>}
+
+<style>
+  .button {
+    display: inline-block;
+    margin-top: clamp(22px, 2.5cqw, 36px);
+    padding: 0.72em 1.25em 0.78em;
+    border-radius: 99px;
+    background: var(--button, var(--ink));
+    color: var(--button-text, #fff);
+    font-weight: 600;
+    font-size: clamp(18px, 1.5cqw, 22px);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .button:focus-visible {
+    outline-color: var(--button, var(--ink));
+  }
+  .note {
+    padding-top: clamp(20px, 2.3cqw, 34px);
+    font-weight: 600;
+    font-size: clamp(18px, 1.5cqw, 22px);
+  }
+</style>

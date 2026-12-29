@@ -1,0 +1,53 @@
+---
+// The closing band: what it costs and the button again.
+import AppAction from './AppAction.astro';
+import type { App } from '../data/apps';
+
+interface Props {
+  app: App;
+  title: string;
+  points: string[];
+}
+
+const { app, title, points } = Astro.props;
+---
+
+<section style={{ background: app.ground }}>
+  <div class="wrap">
+    <div>
+      <h2>{title}</h2>
+      <AppAction app={app} />
+    </div>
+    <ul>
+      {points.map((point) => <li>{point}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 20px clamp(36px, 6cqw, 88px);
+    align-items: end;
+    padding-block: clamp(56px, 7.6cqw, 110px);
+  }
+  h2 {
+    font-size: clamp(38px, 5.4cqw, 78px);
+    line-height: 1.03;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+  ul {
+    list-style: none;
+  }
+  li {
+    padding: 0.62em 0;
+    border-top: 1.5px solid currentColor;
+  }
+  @container (max-width: 640px) {
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

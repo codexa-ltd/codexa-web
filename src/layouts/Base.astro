@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/besley/wght.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+import { looks } from '../data/looks';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/';
+const url = new URL(path, Astro.site).href;
+const image = new URL('/share.png', Astro.site).href;
+
+const lookStyles = [
+  '.look{display:none!important}',
+  ...looks.map(
+    ({ ground }, i) =>
+      `[data-look="${i}"]{--ground:${ground}}[data-look="${i}"] .look-${i}{display:block!important}`,
+  ),
+].join('');
+---
+
+<!doctype html>
+<html lang="en-GB" data-look="0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Codexa" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Codexa. All sorts, done properly." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style is:inline set:html={lookStyles}></style>
+    {/* Pick the next look before anything is drawn, so nothing flashes. */}
+    <script is:inline define:vars={{ count: looks.length }}>
+      let look;
+      try {
+        look = (Number.parseInt(localStorage.getItem('codexa-look') ?? '-1', 10) + 1 || 0) % count;
+        localStorage.setItem('codexa-look', String(look));
+      } catch {
+        look = Math.floor(Math.random() * count);
+      }
+      document.documentElement.dataset.look = String(look);
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

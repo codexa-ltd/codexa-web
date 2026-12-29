@@ -1,0 +1,48 @@
+---
+const links = ['About', 'Support', 'Terms', 'Privacy'].map((label) => ({ label, href: `/${label.toLowerCase()}` }));
+const here = Astro.url.pathname.replace(/\.html$/, '');
+---
+
+<footer>
+  <div class="wrap">
+    <span>Codexa Ltd</span>
+    {links.map(({ label, href }) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
+    <a class="email" href="mailto:hello@codexaltd.co.uk">hello@codexaltd.co.uk</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--ink);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    padding-block: 12px;
+  }
+  span,
+  a {
+    padding: 12px 0;
+    text-decoration: none;
+  }
+  a:hover,
+  a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .email {
+    margin-left: auto;
+  }
+  @container (max-width: 640px) {
+    .wrap {
+      gap: 0 15px;
+    }
+    .email {
+      margin-left: 0;
+    }
+  }
+</style>

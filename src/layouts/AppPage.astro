@@ -1,0 +1,147 @@
+---
+// Every app's page. On its own it's one screen that sends people to the app.
+// Put sections inside it and it becomes the app's whole website.
+import Base from './Base.astro';
+import AppAction from '../components/AppAction.astro';
+import Footer from '../components/Footer.astro';
+import Logo from '../components/Logo.astro';
+import RoundObject from '../components/RoundObject.astro';
+import type { App } from '../data/apps';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const long = Astro.slots.has('default');
+const dark = app.ink === '#fff';
+---
+
+<Base title={`${app.name} | Codexa`} description={app.line}>
+  <div class:list={['page', 'app', { short: !long }]} style={{ '--app-ground': app.ground }}>
+    <header class:list={{ dark }}>
+      <div class="wrap">
+        <div class="big"><RoundObject name={app.object} /></div>
+        <Logo object={app.object} />
+        <div class="intro">
+          <h1>{app.name}</h1>
+          <p class="line">{app.line}</p>
+          <AppAction app={app} />
+        </div>
+        {Astro.slots.has('phone') && <div class="phone-slot"><slot name="phone" /></div>}
+      </div>
+    </header>
+    {long && <main><slot /></main>}
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  .app {
+    font-size: clamp(18px, 1.5cqw, 22px);
+    line-height: 1.5;
+  }
+  header {
+    position: relative;
+    overflow: hidden;
+    background: var(--app-ground);
+  }
+  .dark {
+    color: #fff;
+    --button: #fff;
+    --button-text: var(--ink);
+  }
+  header .wrap {
+    display: flex;
+    flex-direction: column;
+    height: clamp(660px, 59cqw, 848px);
+    padding-top: clamp(20px, 2.8cqw, 40px);
+  }
+  .big {
+    position: absolute;
+    right: -8cqw;
+    bottom: -12cqw;
+    width: 60cqw;
+    max-width: 864px;
+    aspect-ratio: 1;
+  }
+  .big,
+  header :global(.o) {
+    color: var(--app-ground);
+  }
+  .intro {
+    position: relative;
+    z-index: 2;
+    width: 47%;
+    margin: auto 0;
+    padding-bottom: clamp(24px, 3cqw, 44px);
+  }
+  h1 {
+    max-width: 5.2em;
+    font-size: clamp(58px, 8.6cqw, 124px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+  .line {
+    max-width: 18.5em;
+    padding-top: clamp(18px, 2.2cqw, 32px);
+    font-size: clamp(21px, 1.95cqw, 28px);
+    line-height: 1.36;
+    text-wrap: pretty;
+  }
+  .phone-slot {
+    position: absolute;
+    top: clamp(70px, 8.2cqw, 118px);
+    right: 13.5cqw;
+    z-index: 1;
+    width: 27cqw;
+    max-width: 389px;
+  }
+
+  .short {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .short header {
+    display: flex;
+    flex: 1;
+  }
+  .short header .wrap {
+    width: 100%;
+    height: auto;
+    min-height: 660px;
+  }
+
+  @container (max-width: 640px) {
+    header .wrap {
+      height: auto;
+    }
+    .intro {
+      width: auto;
+      margin: 52px 0 0;
+      padding-bottom: 0;
+    }
+    .line {
+      max-width: none;
+    }
+    .phone-slot {
+      position: relative;
+      top: auto;
+      right: auto;
+      width: 62cqw;
+      margin: 44px auto -34cqw;
+    }
+    .big {
+      right: -9cqw;
+      bottom: -46cqw;
+      width: 118cqw;
+    }
+    .short .big {
+      right: -22cqw;
+      bottom: -34cqw;
+      width: 104cqw;
+    }
+  }
+</style>
