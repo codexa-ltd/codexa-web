@@ -61,7 +61,8 @@ export const apps = define({
     object: 'chainring',
     ground: '#F3B9C4',
     line: 'Two bikes, every gear, side by side.',
-    note: 'Coming soon to the App Store. Always free.',
+    appStore: 'https://apps.apple.com/app/id6853809528',
+    note: 'Always free.',
   },
 });
 
