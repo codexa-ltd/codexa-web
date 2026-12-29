@@ -18,8 +18,9 @@ const legal = ['About', 'Support', 'Terms', 'Privacy'];
     <div class="top">
       <header>
         <Logo />
-        <nav aria-label="Apps">
+        <nav aria-label="Main">
           <ul>
+            <li><a href="/about">About</a></li>
             {appList.map(({ name, path }) => <li><a href={path} data-pile-hop={path}>{name}</a></li>)}
           </ul>
         </nav>

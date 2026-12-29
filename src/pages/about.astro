@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import Logo from '../components/Logo.astro';
+import LookObject from '../components/LookObject.astro';
 import RoundObject from '../components/RoundObject.astro';
 import { apps } from '../data/apps';
 ---
@@ -11,66 +12,59 @@ import { apps } from '../data/apps';
   description="Codexa is a very small company making apps that have almost nothing in common with each other."
 >
   <div class="page about">
+    <div class="big"><LookObject /></div>
     <header class="wrap">
       <Logo />
       <h1>All sorts,<br />done properly</h1>
     </header>
 
     <main class="wrap">
-      <div class="row lead">
-        <p>
-          Anyone can build anything with AI. The hard part is the judgement: what good looks like, and which{' '}
-          <span class="keep">trade-offs</span> are acceptable for good enough.
-        </p>
-      </div>
+      <p class="lead">
+        Anyone can build anything with AI. The hard part is the judgement: what good looks like, and which{' '}
+        <span class="keep">trade-offs</span> are acceptable for good enough.
+      </p>
+      <p class="intro">
+        Codexa is a very small company making apps that have almost nothing in common with each other, so the first
+        judgement is what to make.
+      </p>
 
-      <div class="row">
-        <p>
-          Codexa is a very small company making apps that have almost nothing in common with each other, so the first
-          judgement is what to make.
-        </p>
-      </div>
+      <ul>
+        <li>
+          <div class="object"><RoundObject name="coin" /></div>
+          <p>
+            <a href={apps.pocketChange.path}>Pocket Change</a>, for giving digitally to people experiencing homelessness,
+            was tried in 2019 and failed. In late 2025 the idea became viable again. Another go, with AI tools, was so
+            enjoyable that more apps followed.
+          </p>
+        </li>
+        <li>
+          <div class="object"><RoundObject name="summit" /></div>
+          <p>
+            <a href={apps.ascent.path}>Ascent</a> exists partly because people asked, in early 2026, how to do AI. A short
+            answer would have done. Instead, they got a micro-learning app about product management.
+          </p>
+        </li>
+        <li>
+          <div class="object pair"><RoundObject name="tile" /><RoundObject name="counter" /></div>
+          <p>
+            Other apps start with what’s heavily searched for on the App Store but poorly served.{' '}
+            <a href={apps.mahjTally.path}>MahjTally</a> keeps score for American mahjong.{' '}
+            <a href={apps.sixPlusOne.path}>Six Plus One</a> is seven two-player board games on one phone, the name just adds
+            up.
+          </p>
+        </li>
+        <li>
+          <div class="object"><RoundObject name="lens" /></div>
+          <p>
+            Human judgement, AI speed. AI does the coding, and is used efficiently, for the things it’s good at. The design
+            judgement, the architecture and the important decisions stay with a human, who gets the blame.
+          </p>
+        </li>
+      </ul>
 
-      <div class="row">
-        <div class="object"><RoundObject name="coin" /></div>
-        <p>
-          <a href={apps.pocketChange.path}>Pocket Change</a>, for giving digitally to people experiencing homelessness,
-          was tried in 2019 and failed. In late 2025 the idea became viable again. Another go, with AI tools, was so
-          enjoyable that more apps followed.
-        </p>
-      </div>
-
-      <div class="row">
-        <div class="object"><RoundObject name="summit" /></div>
-        <p>
-          <a href={apps.ascent.path}>Ascent</a> exists partly because people asked, in early 2026, how to do AI. A short
-          answer would have done. Instead, they got a micro-learning app about product management.
-        </p>
-      </div>
-
-      <div class="row">
-        <div class="object pair"><RoundObject name="tile" /><RoundObject name="counter" /></div>
-        <p>
-          Other apps start with what’s heavily searched for on the App Store but poorly served.{' '}
-          <a href={apps.mahjTally.path}>MahjTally</a> keeps score for American mahjong.{' '}
-          <a href={apps.sixPlusOne.path}>Six Plus One</a> is seven two-player board games on one phone, the name just adds
-          up.
-        </p>
-      </div>
-
-      <div class="row">
-        <div class="object"><RoundObject name="lens" /></div>
-        <p>
-          Human judgement, AI speed. AI does the coding, and is used efficiently, for the things it’s good at. The design
-          judgement, the architecture and the important decisions stay with a human, who gets the blame.
-        </p>
-      </div>
-
-      <div class="row end">
-        <p>
-          Praise, complaints and mahjong queries: <a href="mailto:hello@codexaltd.co.uk">hello@codexaltd.co.uk</a>
-        </p>
-      </div>
+      <p class="end">
+        Praise, complaints and mahjong queries: <a href="mailto:hello@codexaltd.co.uk">hello@codexaltd.co.uk</a>
+      </p>
     </main>
     <Footer />
   </div>
@@ -78,101 +72,107 @@ import { apps } from '../data/apps';
 
 <style>
   .about {
+    position: relative;
+    overflow: hidden;
     background: var(--ground);
+  }
+  .big {
+    position: absolute;
+    top: clamp(70px, 7cqw, 100px);
+    right: -5cqw;
+    width: 33cqw;
+    max-width: 500px;
+    aspect-ratio: 1;
+    color: var(--ground);
   }
   header {
     padding-top: clamp(20px, 2.8cqw, 40px);
   }
   h1 {
-    padding: clamp(56px, 7.4cqw, 106px) 0 clamp(48px, 7cqw, 100px);
-    font-size: clamp(58px, 11.6cqw, 168px);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+    padding: clamp(48px, 6cqw, 86px) 0 clamp(28px, 3.6cqw, 52px);
+    font-size: clamp(50px, 9cqw, 130px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
   }
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 0 clamp(32px, 4.4cqw, 64px);
-    align-items: center;
-    padding-bottom: clamp(48px, 5.6cqw, 80px);
-  }
-  .row p {
-    grid-column: 2;
-    max-width: 23.5em;
+  main {
     font-family: var(--display);
     font-weight: 480;
-    font-size: clamp(24px, 2.5cqw, 36px);
-    line-height: 1.36;
-    letter-spacing: -0.015em;
-    text-wrap: pretty;
+    font-size: clamp(20px, 1.6cqw, 23px);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
   }
-  .row a {
+  main a {
     text-decoration-thickness: 2px;
     text-underline-offset: 0.16em;
   }
-  .row a:hover {
+  main a:hover {
     text-decoration-thickness: 4px;
   }
-  .lead {
-    padding-bottom: clamp(34px, 5cqw, 72px);
+  p {
+    text-wrap: pretty;
   }
-  .lead p {
-    grid-column: 1 / -1;
-    max-width: 21em;
+  .lead {
+    max-width: min(21.5em, 62cqw);
     font-weight: 560;
-    font-size: clamp(31px, 4.3cqw, 62px);
-    line-height: 1.14;
-    letter-spacing: -0.028em;
-    text-wrap: balance;
+    font-size: clamp(27px, 2.8cqw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
   .keep {
     white-space: nowrap;
   }
+  .intro {
+    max-width: 37em;
+    padding-top: clamp(18px, 1.8cqw, 26px);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(36px, 4cqw, 58px) clamp(32px, 5cqw, 72px);
+    padding: clamp(40px, 4.4cqw, 64px) 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: clamp(84px, 9.4cqw, 136px) minmax(0, 1fr);
+    gap: clamp(18px, 2cqw, 30px);
+    align-items: start;
+  }
   .object {
-    grid-column: 1;
-    display: flex;
-    align-items: center;
     color: var(--ground);
   }
   .object :global(svg) {
-    flex: none;
-    width: 19cqw;
-    max-width: 274px;
+    width: 100%;
     height: auto;
     aspect-ratio: 1;
   }
   .pair :global(svg) {
-    width: 15cqw;
-    max-width: 216px;
-    margin-top: -5cqw;
+    width: 68%;
   }
   .pair :global(svg + svg) {
-    margin-top: 9cqw;
-    margin-left: -3.4cqw;
+    margin-top: -26%;
+    margin-left: 32%;
   }
   .end {
-    padding-bottom: clamp(64px, 8cqw, 116px);
-  }
-  .end p {
+    padding-bottom: clamp(48px, 5cqw, 72px);
     font-weight: 560;
   }
   .end a {
     white-space: nowrap;
   }
-  @container (max-width: 640px) {
-    .row {
+  @container (max-width: 860px) {
+    ul {
       grid-template-columns: minmax(0, 1fr);
-      gap: 22px;
     }
-    .row p {
-      grid-column: 1;
+  }
+  @container (max-width: 640px) {
+    .big {
+      top: -34px;
+      right: -30px;
+      width: 148px;
     }
-    .object :global(svg) {
-      width: 36cqw;
-      margin-top: 0;
-    }
-    .pair :global(svg + svg) {
-      margin: 0 0 0 -4cqw;
+    .lead {
+      max-width: none;
     }
     .end a {
       display: block;

@@ -10,7 +10,9 @@ export interface App {
   ink?: string;
   /** The one line under the name. Also used in search results and link previews. */
   line: string;
-  /** The button. */
+  /** Its page on the App Store. */
+  appStore?: string;
+  /** The button to the app's own website, if it has one. */
   link?: { label: string; href: string };
   /** Plain text where the button would be, for an app with nothing to link to yet. */
   note?: string;
@@ -25,6 +27,7 @@ export const apps = define({
     object: 'summit',
     ground: '#BFDCEA',
     line: 'Get better at product management, one decision at a time.',
+    appStore: 'https://apps.apple.com/app/id6841582235',
     link: { label: 'Go to ascentlearning.app', href: 'https://ascentlearning.app' },
   },
   pocketChange: {
@@ -42,7 +45,7 @@ export const apps = define({
     object: 'tile',
     ground: '#BFE0CF',
     line: 'Keeps score at your American mahjong table, so nobody has to.',
-    link: { label: 'Get it on the App Store', href: 'https://apps.apple.com/app/id6848879952' },
+    appStore: 'https://apps.apple.com/app/id6848879952',
   },
   sixPlusOne: {
     name: 'Six Plus One',
@@ -50,7 +53,7 @@ export const apps = define({
     object: 'counter',
     ground: '#F2DDB0',
     line: 'Seven board games for two people and one phone.',
-    link: { label: 'Get it on the App Store', href: 'https://apps.apple.com/app/id6850293090' },
+    appStore: 'https://apps.apple.com/app/id6850293090',
   },
   bikeGearLab: {
     name: 'BikeGear Lab',

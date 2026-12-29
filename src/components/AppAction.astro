@@ -1,20 +1,56 @@
 ---
+import badge from '../assets/app-store-badge.svg';
 import type { App } from '../data/apps';
 
 interface Props {
   app: App;
+  /** Apple allows one App Store badge per page. Anywhere else, use a plain button. */
+  plain?: boolean;
 }
 
-const { app } = Astro.props;
+const { app, plain = false } = Astro.props;
 ---
 
-{app.link && <a class="button" href={app.link.href}>{app.link.label}</a>}
+{
+  (app.link || app.appStore) && (
+    <div class="actions">
+      {app.link && (
+        <a class="button" href={app.link.href}>
+          {app.link.label}
+        </a>
+      )}
+      {app.appStore && plain && (
+        <a class="button" href={app.appStore}>
+          Get it on the App Store
+        </a>
+      )}
+      {app.appStore && !plain && (
+        <a class="badge" href={app.appStore}>
+          <img src={badge.src} alt="Download on the App Store" width="168" height="56" />
+        </a>
+      )}
+    </div>
+  )
+}
 {app.note && <p class="note">{app.note}</p>}
 
 <style>
-  .button {
-    display: inline-block;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
     margin-top: clamp(22px, 2.5cqw, 36px);
+  }
+  .badge {
+    border-radius: 10px;
+  }
+  .badge img {
+    display: block;
+    width: auto;
+    height: clamp(50px, 3.9cqw, 56px);
+  }
+  .button {
     padding: 0.72em 1.25em 0.78em;
     border-radius: 99px;
     background: var(--button, var(--ink));

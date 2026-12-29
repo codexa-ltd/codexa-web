@@ -16,7 +16,7 @@ const { app, title, points } = Astro.props;
   <div class="wrap">
     <div>
       <h2>{title}</h2>
-      <AppAction app={app} />
+      <AppAction app={app} plain />
     </div>
     <ul>
       {points.map((point) => <li>{point}</li>)}
