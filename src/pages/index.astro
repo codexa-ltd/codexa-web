@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
+import Menu from '../components/Menu.astro';
 import Pile from '../components/Pile.tsx';
 import { appList } from '../data/apps';
 
@@ -18,12 +19,13 @@ const legal = ['About', 'Support', 'Terms', 'Privacy'];
     <div class="top">
       <header>
         <Logo />
-        <nav aria-label="Main">
+        <nav class="wide" aria-label="Main">
           <ul>
             <li><a href="/about">About</a></li>
             {appList.map(({ name, path }) => <li><a href={path} data-pile-hop={path}>{name}</a></li>)}
           </ul>
         </nav>
+        <div class="phone"><Menu /></div>
       </header>
       <main>
         <h1>All sorts,<br />done properly.</h1>
@@ -84,6 +86,9 @@ const legal = ['About', 'Support', 'Terms', 'Privacy'];
     padding: 10px 0;
     pointer-events: auto;
   }
+  .phone {
+    display: none;
+  }
   h1 {
     margin-top: clamp(24px, 3.6cqw, 52px);
     font-size: clamp(50px, 9.1cqw, 140px);
@@ -118,6 +123,15 @@ const legal = ['About', 'Support', 'Terms', 'Privacy'];
     margin-left: auto;
   }
   @container (max-width: 640px) {
+    header {
+      flex-wrap: nowrap;
+    }
+    .wide {
+      display: none;
+    }
+    .phone {
+      display: block;
+    }
     footer {
       gap: 0 16px;
       font-size: 14px;
