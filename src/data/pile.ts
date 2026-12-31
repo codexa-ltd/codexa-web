@@ -8,6 +8,7 @@ export const pile: { object: ObjectName; size: number; app?: App }[] = [
   { object: 'tile', size: 206, app: apps.mahjTally },
   { object: 'counter', size: 228, app: apps.sixPlusOne },
   { object: 'chainring', size: 240, app: apps.bikeGearLab },
+  { object: 'bands', size: 222, app: apps.badoing },
   { object: 'orange', size: 178 },
   { object: 'record', size: 196 },
   { object: 'button', size: 116 },
@@ -18,5 +19,4 @@ export const pile: { object: ObjectName; size: number; app?: App }[] = [
   { object: 'lens', size: 132 },
   { object: 'plate', size: 170 },
   { object: 'button', size: 74 },
-  { object: 'mint', size: 82 },
 ];

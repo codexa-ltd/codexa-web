@@ -1,3 +1,4 @@
+import bands from '../objects/bands.svg?url';
 import button from '../objects/button.svg?raw';
 import chainring from '../objects/chainring.svg?raw';
 import clock from '../objects/clock.svg?raw';
@@ -16,6 +17,8 @@ import tile from '../objects/tile.svg?raw';
 
 /** Every round thing. Holes are drawn in currentColor, so they show the page behind. */
 const objects = {
+  // A detailed drawing, so it's loaded once as a picture instead of repeated in the page.
+  bands: `<image href="${bands}" width="100" height="100" />`,
   button,
   chainring,
   clock,

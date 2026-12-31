@@ -64,6 +64,14 @@ export const apps = define({
     appStore: 'https://apps.apple.com/app/id6853809528',
     note: 'Always free.',
   },
+  badoing: {
+    name: 'Badoing',
+    path: '/badoing',
+    object: 'bands',
+    ground: '#C9C4EC',
+    line: 'Pins, a rubber band and a computer that wants to beat you.',
+    note: 'Coming soon',
+  },
 });
 
 /** Menu order. */
