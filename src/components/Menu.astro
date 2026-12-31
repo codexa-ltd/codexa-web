@@ -1,5 +1,5 @@
 ---
-// The menu on phones: three lines that open a full screen of links and turn into an X.
+// The menu for narrow screens: three lines that open a full screen of links and turn into an X.
 import Logo from './Logo.astro';
 import RoundObject from './RoundObject.astro';
 import { appList } from '../data/apps';
@@ -50,10 +50,6 @@ const links: { name: string; path: string; object: ObjectName }[] = [
     open.addEventListener('click', () => menu.showModal());
     menu.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
     menu.addEventListener('close', () => open.classList.add('closed'));
-    // Turning the phone or widening the window brings the ordinary menu back.
-    matchMedia('(min-width: 641px)').addEventListener('change', (e) => {
-      if (e.matches) menu.close();
-    });
     // So the Back button doesn't return to an open menu.
     addEventListener('pagehide', () => menu.close());
   }

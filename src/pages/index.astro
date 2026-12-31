@@ -17,16 +17,33 @@ const legal = ['About', 'Support', 'Terms', 'Privacy'];
 
   <div class="page home" data-pile-root>
     <div class="top">
-      <header>
+      <header data-header>
         <Logo />
-        <nav class="wide" aria-label="Main">
+        <nav class="wide" aria-label="Main" data-links>
           <ul>
             <li><a href="/about">About</a></li>
             {appList.map(({ name, path }) => <li><a href={path} data-pile-hop={path}>{name}</a></li>)}
           </ul>
         </nav>
-        <div class="phone"><Menu /></div>
+        <div class="small"><Menu /></div>
       </header>
+      {/* The links sit beside the logo, then on their own line below it. If they won't fit on that one line, show the
+          burger instead. Runs before anything is drawn. */}
+      <script is:inline>
+        {
+          const header = document.querySelector('[data-header]');
+          const links = document.querySelector('[data-links]');
+          const fit = () => {
+            const burger = links.offsetWidth > header.clientWidth;
+            header.classList.toggle('burger', burger);
+            if (!burger) document.querySelector('[data-menu]')?.close();
+          };
+          header.classList.add('one-line');
+          fit();
+          new ResizeObserver(fit).observe(header);
+          new ResizeObserver(fit).observe(links);
+        }
+      </script>
       <main>
         <h1>All sorts,<br />done properly.</h1>
         <p class="say" data-pile-clear>{line}</p>
@@ -86,8 +103,28 @@ const legal = ['About', 'Support', 'Terms', 'Privacy'];
     padding: 10px 0;
     pointer-events: auto;
   }
-  .phone {
+  .small {
     display: none;
+  }
+  .one-line {
+    position: relative;
+  }
+  .one-line .wide {
+    flex: none;
+  }
+  .one-line ul {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  /* the links stay measurable while they're hidden */
+  .burger .wide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+  }
+  .burger .small {
+    display: block;
   }
   h1 {
     margin-top: clamp(24px, 3.6cqw, 52px);
@@ -123,15 +160,6 @@ const legal = ['About', 'Support', 'Terms', 'Privacy'];
     margin-left: auto;
   }
   @container (max-width: 640px) {
-    header {
-      flex-wrap: nowrap;
-    }
-    .wide {
-      display: none;
-    }
-    .phone {
-      display: block;
-    }
     footer {
       gap: 0 16px;
       font-size: 14px;
